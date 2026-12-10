@@ -1,4 +1,4 @@
 # Sample sites binder
 
-A ring-binder page (`index.html`) that shows sample business websites from `sites/`.
-Plain static HTML, no build step. On Vercel: import the repo, framework preset "Other", no build command, output directory `./`.
+Proprietary sample website designs. All rights reserved; not licensed for reuse or AI training.
+Pages in this repository are published builds (minified, obfuscated and encoded). Static HTML, no build step on Vercel.
