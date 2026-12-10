@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crate · Groceries to your door</title>
+<meta name="claude:search" content="Sample grocery delivery website called Crate for Malé and Hulhumalé. Shoppers browse aisles, search, add items with plus and minus steppers, pick a delivery slot and send the order on WhatsApp. Bold lime and black quick-commerce look with a live basket panel.">
+<meta name="description" content="Grocery delivery in Malé, Hulhumalé and Villimalé: fresh fish, island produce and pantry staples at your door in about 60 minutes.">
+<meta name="theme-color" content="#121412">
+<meta property="og:title" content="Crate"><meta property="og:description" content="Grocery delivery in Malé, Hulhumalé and Villimalé: fresh fish, island produce and pantry staples at your door in about 60 minutes."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23121412%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Arial%2Csans-serif%27%20font-weight%3D%27700%27%20font-size%3D%2734%27%20text-anchor%3D%27middle%27%20fill%3D%27%23c6f432%27%3EC%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "GroceryStore", "name": "Crate", "description": "Grocery delivery in Malé, Hulhumalé and Villimalé: fresh fish, island produce and pantry staples at your door in about 60 minutes.", "telephone": "+9600000000", "address": {"@type": "PostalAddress", "streetAddress": "Sample address", "addressLocality": "Malé", "addressCountry": "MV"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "23:00"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quick, cheerful, practical; the neighbour who always knows what's fresh today
+   IDEA: a delivery crate on the doorstep, packed tight with the week's shop
+   PICTURE: a tilted crate overflowing with produce circles, a scooter-speed badge beside it
+   COLOUR and TYPE: white dominant, near-black support, electric lime accent, tomato for deals; Rubik throughout
+   LAYOUT: compact hero with search, aisle rail, product tiles with steppers, sticky basket with delivery slots */
+:root{color-scheme:light;--bg:#ffffff;--soft:#f4f5f0;--ink:#121412;--mute:#5d625b;--line:#e4e6df;--lime:#c6f432;--lime2:#a8d61c;--tom:#e5452e;--f:'Rubik',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f);overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;border:0;background:var(--ink);color:#fff;font:700 15px var(--f);cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-l{background:var(--lime);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* shared site standard: skip link, motion pause, mobile contact bar, validation messages */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;background:#121412;color:#c6f432;border-radius:8px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+.motion{position:fixed;left:14px;bottom:14px;z-index:30;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid currentColor;background:#ffffff;color:#121412;font:600 13px system-ui,sans-serif;cursor:pointer;opacity:.85}
+.motion:hover{opacity:1}
+html.paused *,html.paused *::before,html.paused *::after{animation-play-state:paused!important}
+.vmsg{display:block;font-size:13px;color:#c0392b}.vmsg:empty{display:none}[aria-invalid=true]{border-color:#c0392b!important}
+.mbar{display:none}
+@media(max-width:700px){.mbar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#ffffff;border-top:1px solid rgba(128,128,128,.25)}
+.mbar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;font:600 15px system-ui,sans-serif;text-decoration:none;border:1px solid #121412;color:#121412}
+.mbar a.p{background:#121412;color:#c6f432;border-color:#121412}
+body{padding-bottom:76px}.motion{bottom:86px;width:44px;padding:0;justify-content:center}.motion span{display:none}}
+@media (prefers-reduced-motion:reduce){.motion{display:none}}
+</style>
+<a class="skip" id="skip" href="#main">Skip to content</a>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+nav.top .wrap{display:flex;align-items:center;gap:14px;min-height:66px}
+.logo{font:800 26px var(--f);color:var(--lime);text-decoration:none;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo i{display:inline-block;width:26px;height:20px;border:3px solid var(--lime);border-top:0;border-radius:0 0 6px 6px;position:relative}
+.logo i::before{content:'';position:absolute;left:3px;right:3px;top:5px;height:3px;background:var(--lime)}
+.where{font-size:13px;color:#b9beb4;margin-left:6px;line-height:1.2}
+.where b{color:#fff;display:block;font-weight:600}
+.srch{flex:1;max-width:520px;margin-left:auto;position:relative}
+.srch input{width:100%;min-height:44px;border-radius:12px;border:0;padding:0 14px 0 40px;font:16px var(--f);background:#262a25;color:#fff}
+.srch input::placeholder{color:#9ba197}
+.srch svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:#9ba197}
+.basketbtn{display:none;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--lime);color:var(--ink);font:700 15px var(--f);cursor:pointer}
+@media(max-width:980px){.basketbtn{display:inline-flex;align-items:center;gap:6px;margin-left:auto}}
+@media(max-width:640px){nav.top .wrap{flex-wrap:wrap;padding-block:8px}.where{display:none}.srch{order:3;max-width:none;flex-basis:100%;margin:0}}
+</style>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#"><i aria-hidden="true"></i>crate</a>
+  <div class="where">Delivering to<b>Malé · Hulhumalé</b></div>
+  <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search milk, eggs, tuna…" aria-label="Search groceries"></label>
+  <button class="basketbtn" id="openBasket">Basket · <span id="bcount">0</span></button>
+</div></nav>
+
+<main id="main">
+<style>
+.hero{background:var(--lime);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding-block:clamp(28px,4vw,52px)}
+.hero h1{font-size:clamp(40px,5.6vw,74px)}
+.hero p{font-size:18px;max-width:480px;margin:14px 0 22px;color:#2a3122}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stats div{background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px}
+.stats b{display:block;font-size:22px;color:var(--lime)}
+.stats small{font-size:13px;color:#cdd2c8}
+.crate{position:relative;height:300px}
+.crate svg{position:absolute;inset:0;width:100%;height:100%}
+.bob{animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-6px)}}
+.speed{position:absolute;right:4%;top:6%;background:var(--ink);color:var(--lime);border-radius:50%;width:110px;height:110px;display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.05;transform:rotate(10deg)}
+.speed small{display:block;color:#fff;font-weight:500;font-size:12px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.crate{height:220px}}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>The weekly shop, at your door in 60 minutes.</h1>
+    <p>Fresh fish from the morning market, island veg, pantry staples and household bits. Order by noon for same-day delivery to the boat too.</p>
+    <div class="stats"><div><b>60 min</b><small>Malé delivery</small></div><div><b>MVR 0</b><small>delivery over 300</small></div><div><b>1,200+</b><small>items</small></div></div>
+  </div>
+  <div class="crate" aria-hidden="true">
+    <svg viewBox="0 0 400 300">
+      <ellipse cx="200" cy="284" rx="150" ry="12" fill="#000" opacity=".12"/>
+      <g class="bob"><circle cx="130" cy="110" r="38" fill="#e5452e"/><circle cx="118" cy="98" r="9" fill="#fff" opacity=".35"/><path d="M130 72 q6-14 18-16" stroke="#2f7a26" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+      <g class="bob" style="animation-delay:-.8s"><ellipse cx="205" cy="96" rx="34" ry="44" fill="#ffcf33" transform="rotate(-20 205 96)"/><circle cx="196" cy="84" r="8" fill="#fff" opacity=".4"/></g>
+      <g class="bob" style="animation-delay:-1.4s"><circle cx="268" cy="112" r="34" fill="#7bc142"/><path d="M250 100 q18-20 36 0" stroke="#4f8d22" stroke-width="4" fill="none"/></g>
+      <g class="bob" style="animation-delay:-2s"><rect x="160" y="40" width="34" height="74" rx="10" fill="#fff" stroke="#121412" stroke-width="3"/><rect x="160" y="64" width="34" height="22" fill="#2b6fd6"/></g>
+      <g transform="rotate(-3 200 200)"><rect x="70" y="130" width="260" height="140" rx="14" fill="#121412"/><rect x="84" y="150" width="232" height="18" rx="6" fill="#2a2f29"/><rect x="84" y="186" width="232" height="18" rx="6" fill="#2a2f29"/><rect x="84" y="222" width="232" height="18" rx="6" fill="#2a2f29"/><text x="200" y="262" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="20" fill="#c6f432">crate</text></g>
+    </svg>
+    <div class="speed">60<small>minutes<br>in Malé</small></div>
+  </div>
+</div></header>
+
+<style>
+.shopwrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;padding-block:28px 80px}
+.aisles{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;position:sticky;top:66px;background:var(--bg);z-index:5}
+.ai{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;padding:10px 4px;border-radius:16px;border:2px solid transparent;background:var(--soft);font:600 13px var(--f);color:var(--ink);cursor:pointer}
+.ai span{font-size:28px;line-height:1}
+.ai[aria-pressed=true]{border-color:var(--ink);background:var(--lime)}
+.usual{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:18px;padding:16px 18px;margin:8px 0 22px;flex-wrap:wrap}
+.usual b{font-size:18px}.usual small{display:block;color:#b9beb4}
+.secttl{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 14px}
+.secttl h2{font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.it{border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px;position:relative;background:#fff}
+.it .em{height:96px;border-radius:12px;display:grid;place-items:center;font-size:52px;background:var(--soft)}
+.it h3{font-size:15px;font-weight:600;letter-spacing:0;line-height:1.3}
+.it .u{font-size:13px;color:var(--mute)}
+.it .pr{display:flex;align-items:baseline;gap:6px}
+.it .pr b{font-size:18px;font-weight:800}
+.it .pr s{font-size:13px;color:var(--mute)}
+.deal{position:absolute;left:10px;top:10px;background:var(--tom);color:#fff;font-weight:700;font-size:12px;padding:3px 8px;border-radius:8px}
+[id^=c-]{margin-top:auto}
+.add{width:100%;min-height:44px;border-radius:12px;border:0;background:var(--lime);font:700 15px var(--f);color:var(--ink);cursor:pointer}
+.step{display:flex;align-items:center;justify-content:space-between;background:var(--ink);border-radius:12px;margin-top:auto;min-height:44px}
+.step button{width:44px;height:44px;border:0;background:none;color:var(--lime);font:700 22px var(--f);cursor:pointer}
+.step span{color:#fff;font-weight:700}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute);background:var(--soft);border-radius:18px}
+.basket{position:sticky;top:84px;border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff}
+.bh{background:var(--ink);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.bh h3{font-size:20px}
+.bx{display:none;width:40px;height:40px;border-radius:10px;border:0;background:#2a2f29;color:#fff;font-size:18px;cursor:pointer}
+.bl{max-height:300px;overflow:auto;padding:8px 18px}
+.bi{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bi .e{font-size:22px}
+.bi small{display:block;color:var(--mute)}
+.mini{display:flex;align-items:center;gap:2px}
+.mini button{width:30px;height:30px;border-radius:8px;border:0;background:var(--soft);font:700 16px var(--f);cursor:pointer}
+.mini span{min-width:18px;text-align:center;font-weight:700}
+.bs{padding:14px 18px;display:grid;gap:10px;border-top:1px solid var(--line)}
+.prog{font-size:13px;font-weight:600}
+.prog .bar{height:8px;border-radius:999px;background:var(--soft);margin-top:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--lime2);transition:width .4s}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.slot{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:600 13px var(--f);cursor:pointer;color:var(--ink)}
+.slot:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.slot[aria-pressed=true]{border-color:var(--ink);background:var(--lime)}
+.days{display:flex;gap:6px}
+.days button{flex:1;min-height:40px;border-radius:10px;border:0;background:var(--soft);font:600 14px var(--f);cursor:pointer;color:var(--ink)}
+.days button[aria-pressed=true]{background:var(--ink);color:#fff}
+.row2{display:flex;justify-content:space-between;font-size:14px}
+.row2.t{font-size:20px;font-weight:800}
+.berr{color:var(--tom);font-size:13px;font-weight:600;min-height:1px}
+@media(max-width:980px){.shopwrap{grid-template-columns:1fr}.basket{position:fixed;inset:auto 0 0 0;top:auto;z-index:41;border-radius:22px 22px 0 0;max-height:88vh;overflow:auto;transform:translateY(105%);transition:transform .35s}.basket.on{transform:none}.bx{display:block}}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}.ov.on{opacity:1;pointer-events:auto}
+</style>
+<div class="wrap shopwrap" id="shop">
+  <div>
+    <div class="aisles" id="aisles" aria-label="Aisles"></div>
+    <div class="usual"><div><b>Weekly basics pack</b><small>Rice, eggs, milk, bread, onions, tuna and tea in one tap</small></div><button class="btn btn-l" id="usualBtn">Add all · <span id="usualP"></span></button></div>
+    <div class="secttl"><h2 id="aisleTitle">All aisles</h2><span class="note" id="count"></span></div>
+    <div class="grid" id="grid"></div>
+    <p class="note" style="margin-top:18px">Fictional shop with sample products and prices.</p>
+  </div>
+  <aside class="basket" id="basket" aria-label="Basket">
+    <div class="bh"><h3>Your basket</h3><button class="bx" id="closeBasket" aria-label="Close basket">✕</button></div>
+    <div class="bl" id="bl"></div>
+    <div class="bs" id="bs"></div>
+  </aside>
+</div>
+<div class="ov" id="ov"></div>
+</main>
+
+<style>
+footer{background:var(--ink);color:#b9beb4;padding:48px 0 28px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+footer h4{color:#fff;margin:0 0 10px;font-size:16px}
+footer p{margin:0 0 6px;font-size:15px}
+footer a{color:var(--lime)}
+.cpy{margin-top:32px;padding-top:16px;border-top:1px solid #2a2f29;font-size:13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap">
+  <div class="fg">
+    <div><span class="logo"><i aria-hidden="true"></i>crate</span><p style="margin-top:10px">Groceries delivered across Malé, Hulhumalé and Villimalé, and packed for the boat.</p></div>
+    <div><h4>Delivery hours</h4><p>Daily · 08:00 – 23:00</p><p>Order by 12:00 for same-day boat drop-off</p></div>
+    <div><h4>Help</h4><p><a href="https://wa.me/9600000000" target="_blank" rel="noopener">WhatsApp 7xx-xxxx</a></p><p>Missing item? We refund or replace, no fuss.</p></div>
+  </div>
+  <div class="cpy"><span>© 2026 Crate</span><span>Sample website for a fictional business</span></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mvr=n=>'MVR '+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const FREE=300,MIN=150,FEE=25;
+const A=[['fresh','🥬','Fresh'],['fish','🐟','Fish & meat'],['dairy','🥛','Dairy & eggs'],['pantry','🍚','Pantry'],['bakery','🍞','Bakery'],['drinks','🧃','Drinks'],['snacks','🍫','Snacks'],['home','🧻','Household']];
+const P=[
+ ['fresh','🥭','Island mangoes','per kg',45,null],['fresh','🍌','Local bananas','bunch, ~1kg',28,null],['fresh','🧅','Red onions','1 kg',22,null],['fresh','🍅','Tomatoes','500 g',18,24],['fresh','🥒','Cucumber','each',9,null],['fresh','🌶️','Chillies','100 g',8,null],
+ ['fish','🐟','Fresh tuna (skipjack)','per kg, cleaned',65,null],['fish','🍗','Chicken thighs','1 kg, frozen',72,85],['fish','🦐','Prawns','500 g, frozen',95,null],
+ ['dairy','🥛','Fresh milk','1 L',24,null],['dairy','🥚','Eggs','tray of 30',68,null],['dairy','🧀','Cheddar slices','200 g',39,null],['dairy','🧈','Butter','250 g',42,null],
+ ['pantry','🍚','Basmati rice','5 kg',165,189],['pantry','🥫','Tuna chunks in oil','185 g can',19,null],['pantry','🫙','Rihaakuru (fish paste)','300 g jar',55,null],['pantry','🍝','Spaghetti','500 g',17,null],['pantry','🫖','Black tea','100 bags',48,null],['pantry','🧂','Sugar','2 kg',34,null],
+ ['bakery','🍞','Sandwich bread','600 g loaf',22,null],['bakery','🥐','Butter croissants','pack of 4',45,null],
+ ['drinks','💧','Drinking water','6 × 1.5 L',36,null],['drinks','🧃','Mango juice','1 L',28,null],['drinks','🥥','Young coconut','each',15,null],
+ ['snacks','🍫','Milk chocolate bar','100 g',25,null],['snacks','🥨','Salted crackers','pack',16,null],
+ ['home','🧻','Toilet rolls','pack of 10',58,null],['home','🧼','Dish soap','750 ml',29,35],['home','🧺','Laundry powder','2 kg',89,null]
+].map(([a,e,n,u,p,was],i)=>({id:'p'+i,a,e,n,u,p,was}));
+const BASICS=['Basmati rice','Eggs','Fresh milk','Sandwich bread','Red onions','Tuna chunks in oil','Black tea'].map(n=>P.find(p=>p.n===n));
+const cart={};let aisle=null,day=0,slot=null;
+$('#usualP').textContent=mvr(BASICS.reduce((a,p)=>a+p.p,0));
+function drawAisles(){$('#aisles').innerHTML=`<button class="ai" data-a="" aria-pressed="${!aisle}"><span aria-hidden="true">🧺</span>All</button>`+A.map(([k,e,l])=>`<button class="ai" data-a="${k}" aria-pressed="${aisle===k}"><span aria-hidden="true">${e}</span>${l}</button>`).join('')}
+function ctl(p){const q=cart[p.id]||0;return q?`<div class="step"><button data-d="${p.id}" data-dv="-1" aria-label="One fewer ${esc(p.n)}">−</button><span>${q}</span><button data-d="${p.id}" data-dv="1" aria-label="One more ${esc(p.n)}">+</button></div>`:`<button class="add" data-d="${p.id}" data-dv="1">Add</button>`}
+function drawGrid(){
+ const q=$('#q').value.trim().toLowerCase();
+ const list=P.filter(p=>(!aisle||p.a===aisle)&&(!q||(p.n+' '+p.u).toLowerCase().includes(q)));
+ $('#aisleTitle').textContent=q?`Results for “${$('#q').value.trim()}”`:aisle?A.find(x=>x[0]===aisle)[2]:'All aisles';
+ $('#count').textContent=list.length+' items';
+ $('#grid').innerHTML=list.length?list.map(p=>`<article class="it">${p.was?`<span class="deal">Save ${Math.round((1-p.p/p.was)*100)}%</span>`:''}<div class="em" aria-hidden="true">${p.e}</div><h3>${esc(p.n)}</h3><span class="u">${esc(p.u)}</span><div class="pr"><b>${mvr(p.p)}</b>${p.was?`<s>${mvr(p.was)}</s>`:''}</div><div id="c-${p.id}">${ctl(p)}</div></article>`).join(''):`<div class="empty">No “${esc(q)}” right now. Message us and we'll try to find it.</div>`;
+}
+const days=[0,1].map(i=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+const SL=['08:00–10:00','10:00–12:00','12:00–14:00','14:00–16:00','16:00–18:00','18:00–20:00','20:00–22:00','22:00–23:00'];
+function drawBasket(){
+ const ids=Object.keys(cart),n=ids.reduce((a,id)=>a+cart[id],0),sub=ids.reduce((a,id)=>a+P.find(p=>p.id===id).p*cart[id],0);
+ $('#bcount').textContent=n;
+ $('#bl').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="bi"><span class="e" aria-hidden="true">${p.e}</span><div>${esc(p.n)}<small>${mvr(p.p*cart[id])}</small></div><div class="mini"><button data-d="${id}" data-dv="-1" aria-label="One fewer">−</button><span>${cart[id]}</span><button data-d="${id}" data-dv="1" aria-label="One more">+</button></div></div>`}).join(''):'<p class="note" style="padding:12px 0">Your basket is empty. Tap Add on anything, or grab the weekly basics pack.</p>';
+ const fee=sub>=FREE||!sub?0:FEE,nowH=new Date().getHours();
+ $('#bs').innerHTML=`<div class="prog">${sub>=FREE?'🎉 Free delivery unlocked':`${mvr(FREE-sub)} away from free delivery`}<div class="bar"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div></div>
+ <div><div class="note" style="margin-bottom:6px;font-weight:600;color:var(--ink)">Delivery slot</div><div class="days">${days.map((d,i)=>`<button data-day="${i}" aria-pressed="${day===i}">${i?'Tomorrow':'Today'}</button>`).join('')}</div></div>
+ <div class="slots">${SL.map((s,i)=>{const h=8+i*2;const dis=(day===0&&h<=nowH)||(i===3&&day===0);return `<button class="slot" data-sl="${s}" ${dis?'disabled':''} aria-pressed="${slot===s}">${s}${i===3&&day===0?' · full':''}</button>`}).join('')}</div>
+ <div class="row2"><span>Subtotal</span><span>${mvr(sub)}</span></div><div class="row2"><span>Delivery</span><span>${fee?mvr(fee):'Free'}</span></div><div class="row2 t"><span>Total</span><span>${mvr(sub+fee)}</span></div>
+ <div class="berr" id="berr" role="alert"></div>
+ <button class="btn" id="checkout" style="width:100%">Order on WhatsApp</button><span class="note">Pay cash or transfer on delivery. Minimum order ${mvr(MIN)}.</span>`;
+}
+function setQ(id,v){cart[id]=(cart[id]||0)+v;if(cart[id]<=0)delete cart[id];const p=P.find(x=>x.id===id),c=document.getElementById('c-'+id);if(c)c.innerHTML=ctl(p);drawBasket()}
+document.addEventListener('click',e=>{
+ const d=e.target.closest('[data-d]');if(d){setQ(d.dataset.d,+d.dataset.dv);return}
+ const a=e.target.closest('[data-a]');if(a){aisle=a.dataset.a||null;drawAisles();drawGrid();return}
+ const dy=e.target.closest('[data-day]');if(dy){day=+dy.dataset.day;slot=null;drawBasket();return}
+ const s=e.target.closest('[data-sl]');if(s&&!s.disabled){slot=s.dataset.sl;drawBasket();return}
+ if(e.target.closest('#usualBtn')){BASICS.forEach(p=>{cart[p.id]=(cart[p.id]||0)+1});drawGrid();drawBasket();return}
+ if(e.target.id==='checkout'){
+  const ids=Object.keys(cart),sub=ids.reduce((a,id)=>a+P.find(p=>p.id===id).p*cart[id],0);
+  if(sub<MIN){$('#berr').textContent=`Minimum order is ${mvr(MIN)}. Add ${mvr(MIN-sub)} more.`;return}
+  if(!slot){$('#berr').textContent='Pick a delivery slot.';return}
+  const fee=sub>=FREE?0:FEE;
+  const msg=`Hi Crate, my order:\n${ids.map(id=>{const p=P.find(x=>x.id===id);return `- ${p.n} (${p.u}) × ${cart[id]}`}).join('\n')}\nTotal: ${mvr(sub+fee)}\nDelivery: ${day?'Tomorrow':'Today'}, ${slot}`;
+  $('#berr').textContent='';
+  e.target.outerHTML=`<a class="btn btn-l" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/9600000000?text=${encodeURIComponent(msg)}">✓ Order ready · send on WhatsApp</a>`;
+ }
+});
+$('#q').addEventListener('input',drawGrid);
+const bk=$('#basket'),ov=$('#ov');
+$('#openBasket').addEventListener('click',()=>{bk.classList.add('on');ov.classList.add('on')});
+const closeB=()=>{bk.classList.remove('on');ov.classList.remove('on')};
+$('#closeBasket').addEventListener('click',closeB);ov.addEventListener('click',closeB);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeB()});
+drawAisles();drawGrid();drawBasket();
+}
+</script>
+<button class="motion" id="motionBtn" aria-pressed="false" title="Pause or play the page's moving decorations">❚❚<span> Pause motion</span></button>
+<script>{const b=document.getElementById('motionBtn');let p=false;try{p=localStorage.getItem('motion-paused')==='1'}catch(e){}
+const set=v=>{p=v;document.documentElement.classList.toggle('paused',p);b.setAttribute('aria-pressed',p);b.innerHTML=p?'▶<span> Play motion</span>':'❚❚<span> Pause motion</span>';b.setAttribute('aria-label',p?'Play motion':'Pause motion');window.motionPaused=p;try{localStorage.setItem('motion-paused',p?'1':'0')}catch(e){}};
+set(p);b.addEventListener('click',()=>set(!p))}</script>
+<nav class="mbar" aria-label="Quick contact"><a href="tel:+9600000000">Call 7xx-xxxx</a><a class="p" href="https://wa.me/9600000000" target="_blank" rel="noopener">WhatsApp us</a></nav>
+<script>{/* shared inline validation: checks on blur, re-checks while fixing */
+const R={name:[v=>v.trim().length>1,'Please add your name'],phone:[v=>/^[379]\d{6}$/.test(v.replace(/\D/g,'')),'Enter a 7-digit Maldives number, e.g. 7771234']};
+window.attachValidation=(root=document)=>root.querySelectorAll('[data-v]:not([data-vok])').forEach(i=>{i.dataset.vok=1;const [ok,msg]=R[i.dataset.v];const m=document.createElement('span');m.className='vmsg';m.setAttribute('aria-live','polite');i.after(m);
+if(i.type==='tel'){i.setAttribute('autocomplete','tel-national');i.setAttribute('maxlength','9')}
+const chk=()=>{if(!i.value){m.textContent='';i.removeAttribute('aria-invalid');return}const g=ok(i.value);m.textContent=g?'':msg;i.setAttribute('aria-invalid',!g)};
+i.addEventListener('blur',chk);i.addEventListener('input',()=>{if(i.getAttribute('aria-invalid')==='true')chk()})});window.attachValidation()}</script>
+<script>{/* demo-only: back-to-binder bar, shown when the site is opened on its own */
+if(window.self===window.top){const id=location.pathname.split('/').pop().replace('.html','');
+const st=document.createElement('style');st.textContent='.binderbar{position:relative;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px max(4vw,14px);background:#2b2118;color:#f3e6d4;font:500 14px/1.3 system-ui,sans-serif}.binderbar a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;background:#f3e6d4;color:#2b2118;font-weight:700;text-decoration:none}.binderbar a:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}.binderbar span{opacity:.8}@media(max-width:520px){.binderbar span{display:none}}';
+document.head.append(st);const b=document.createElement('div');b.className='binderbar';b.innerHTML='<a href="../index.html#'+id+'">← Back to binder</a><span>Sample website · demo bar, not part of the design</span>';document.body.prepend(b)}}</script>
+</body>
+</html>
