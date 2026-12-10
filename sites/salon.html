@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blush &amp; Bloom Salon</title>
+<title>Bloom Salon</title>
 <meta name="claude:search" content="Sample website for a ladies-only hair and beauty salon in Hulhumalé. Visitors pick services from a colourful bento menu, choose a stylist, date and time in a three-step booking flow and send the request on WhatsApp. Soft playful pastel look with rounded shapes and floating bubbles.">
 <meta name="description" content="Ladies-only hair and beauty salon in Hulhumalé with an all-female team. Book cuts, colour, keratin and bridal styling online.">
 <meta name="theme-color" content="#3a1730">
-<meta property="og:title" content="Blush & Bloom"><meta property="og:description" content="Ladies-only hair and beauty salon in Hulhumalé with an all-female team. Book cuts, colour, keratin and bridal styling online."><meta property="og:type" content="website">
+<meta property="og:title" content="Bloom"><meta property="og:description" content="Ladies-only hair and beauty salon in Hulhumalé with an all-female team. Book cuts, colour, keratin and bridal styling online."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%233a1730%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2736%27%20text-anchor%3D%27middle%27%20fill%3D%27%23f7dcdc%27%3EB%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Blush & Bloom", "description": "Ladies-only hair and beauty salon in Hulhumalé with an all-female team. Book cuts, colour, keratin and bridal styling online.", "telephone": "+9600000000", "address": {"@type": "PostalAddress", "streetAddress": "Sample address", "addressLocality": "Hulhumalé", "addressCountry": "MV"}, "priceRange": "MVR", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "10:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday"], "opens": "14:00", "closes": "21:00"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Bloom", "description": "Ladies-only hair and beauty salon in Hulhumalé with an all-female team. Book cuts, colour, keratin and bridal styling online.", "telephone": "+9600000000", "address": {"@type": "PostalAddress", "streetAddress": "Sample address", "addressLocality": "Hulhumalé", "addressCountry": "MV"}, "priceRange": "MVR", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "10:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday"], "opens": "14:00", "closes": "21:00"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -65,7 +65,7 @@ nav.top .btn{min-height:44px;padding:0 20px;box-shadow:none}
 @media(max-width:760px){nav.top .bar{border-radius:24px}.menu{order:3;width:100%;overflow-x:auto;white-space:nowrap;justify-content:space-between}.menu a{padding:8px 10px}}
 </style>
 <nav class="top"><div class="wrap"><div class="bar">
-  <a class="logo" href="#"><b aria-hidden="true">✿</b>Blush &amp; Bloom</a>
+  <a class="logo" href="#"><b aria-hidden="true">✿</b>Bloom</a>
   <div class="menu"><a href="#services">Services</a><a href="#team">Team</a><a href="#book">Book</a><a href="#faq">FAQ</a></div>
   <a class="btn btn-p" href="#book">Book now</a>
 </div></div></nav>
@@ -248,11 +248,11 @@ footer a{color:var(--pink2)}
 </style>
 <footer id="visit"><div class="wrap">
   <div class="fg">
-    <div><h4>✿ Blush &amp; Bloom</h4><p>Ladies-only salon with an all-girls team. Shukuriyaa for stopping by!</p></div>
+    <div><h4>✿ Bloom</h4><p>Ladies-only salon with an all-girls team. Shukuriyaa for stopping by!</p></div>
     <div><h4>Find us</h4><p>Hulhumalé Phase 1 (sample address)</p><p>Viber / WhatsApp: 7xx-xxxx</p><p><a href="https://wa.me/9600000000" target="_blank" rel="noopener">Message us on WhatsApp</a></p></div>
     <div><h4>Opening hours</h4><div class="hrs"><span>Sat – Thu</span><span>10:00 – 21:00</span><span>Friday</span><span>14:00 – 21:00</span></div></div>
   </div>
-  <div class="cpy"><span>© 2026 Blush &amp; Bloom (fictional sample brand)</span><span>Sample website for a fictional business</span></div>
+  <div class="cpy"><span>© 2026 Bloom (fictional sample brand)</span><span>Sample website for a fictional business</span></div>
 </div></footer>
 
 <script>
@@ -340,7 +340,7 @@ $('#booker').addEventListener('click',e=>{
   if(nm.length<2)bad.push('add your name');if(!/^[379]\d{6}$/.test(ph))bad.push('enter a 7-digit number');
   if(bad.length){$('#err').textContent='Please '+bad.join(' and ')+'.';return}
   const st=TEAM.find(t=>t[0]===who)[1];
-  const msg=`Hi Blush & Bloom! I'd like to book:\n${[...sel.values()].map(v=>'- '+v.n).join('\n')}\nStylist: ${st}\nWhen: ${fmt(days[day])} at ${slot}\nName: ${nm} (${ph})${form.nt.trim()?'\nNotes: '+form.nt.trim():''}`;
+  const msg=`Hi Bloom! I'd like to book:\n${[...sel.values()].map(v=>'- '+v.n).join('\n')}\nStylist: ${st}\nWhen: ${fmt(days[day])} at ${slot}\nName: ${nm} (${ph})${form.nt.trim()?'\nNotes: '+form.nt.trim():''}`;
   $('#prog').innerHTML='<div class="on">1. Treats</div><div class="on">2. When</div><div class="on">3. You</div>';
   $('#stepArea').innerHTML=`<div class="done"><div class="big" aria-hidden="true">🎉</div><h3 style="font-size:32px">Yay, ${esc(nm.split(' ')[0])}! Almost booked.</h3><div class="recap"><span>📅 ${esc(fmt(days[day]))} at ${esc(slot)}</span><span>💇‍♀️ ${esc(st)}</span><span>💗 ${mvr(total())}</span></div><br><a class="btn btn-p" target="_blank" rel="noopener" href="https://wa.me/9600000000?text=${encodeURIComponent(msg)}">Send on WhatsApp</a><p class="note" style="margin-top:14px">Sample site: the number is a placeholder.</p></div>`}
 });
