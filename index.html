@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample site binder</title>
+<meta name="claude:search" content="A ring-binder style portfolio of sample business websites: salon, barbershop, boutique, electronics store and more. Pick a coloured tab to open a site inside the binder, switch between desktop and phone width, or open it full screen. Looks like a kraft-paper ring binder with divider tabs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a designer's physical portfolio, handed across the table
+   IDEA: a ring binder with coloured divider tabs, one tab per sample site
+   PICTURE: the open binder itself: rings on the left, the live site on the page, tabs sticking out on the right
+   COLOUR and TYPE: kraft brown cover, paper white page, each tab its site's own colour; Archivo labels, Kalam handwritten notes
+   LAYOUT: cover header, binder spread filling the screen, device toggle */
+:root{color-scheme:light;--kraft:#b8875a;--kraft2:#9c6e45;--paper:#fffdf8;--ink:#2b2118;--mute:#7a6a5a;--hand:'Kalam',cursive}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#3a2c20;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:5px 5px;color:var(--ink);font:15px/1.5 'Archivo',system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px max(3vw,14px);color:#f3e6d4}
+header h1{margin:0;font:800 22px 'Archivo';letter-spacing:-.01em}
+header h1 small{display:block;font:400 18px var(--hand);color:#e0c39e;letter-spacing:0}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.ctrl button,.ctrl a{min-height:42px;padding:0 14px;border-radius:8px;border:1px solid rgba(243,230,212,.3);background:rgba(0,0,0,.2);color:#f3e6d4;font:600 14px 'Archivo';cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.ctrl button[aria-pressed=true]{background:#f3e6d4;color:var(--ink)}
+
+.binder{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) 190px;margin:0 max(3vw,14px) 20px;height:calc(100vh - 100px);min-height:560px;background:linear-gradient(135deg,var(--kraft),var(--kraft2));border-radius:14px;padding:14px 0 14px 14px;box-shadow:0 30px 60px -20px #000,inset 0 0 0 1px rgba(255,255,255,.12)}
+.spine{position:relative;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:30px 0}
+.ring{width:44px;height:22px;border-radius:12px;border:5px solid #d7d7d7;border-left-color:#8c8c8c;background:transparent;box-shadow:0 2px 3px rgba(0,0,0,.4);z-index:3;margin-right:-34px}
+.page{position:relative;background:var(--paper);border-radius:4px 2px 2px 4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.1),4px 0 0 #efe9dd,8px 0 0 #e6dfd0;display:grid;place-items:center}
+.page::before{content:'';position:absolute;left:0;top:0;bottom:0;width:22px;background:repeating-linear-gradient(transparent 0 calc(25% - 10px),#3a2c20 calc(25% - 10px) calc(25% + 2px),transparent calc(25% + 2px) 25%);opacity:.0}
+.frame{width:100%;height:100%;border:0;background:#fff;transition:width .4s cubic-bezier(.4,0,.2,1)}
+.page.phone{background:#e9e3d6}
+.page.phone .frame{width:390px;height:calc(100% - 32px);border-radius:28px;box-shadow:0 0 0 10px #1d1d1d,0 20px 40px -10px rgba(0,0,0,.4)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper);font:400 22px var(--hand);color:var(--mute);transition:opacity .3s;pointer-events:none}
+.loading.hide{opacity:0}
+.tabs{display:flex;flex-direction:column;gap:4px;padding:6px 0;overflow-y:auto}
+.tab{position:relative;text-align:left;border:0;border-radius:0 10px 10px 0;padding:10px 12px 10px 16px;cursor:pointer;font:700 14px 'Archivo';color:#fff;transform:translateX(-8px);transition:transform .25s;box-shadow:2px 2px 0 rgba(0,0,0,.18);min-height:52px}
+.tab small{display:block;font:400 15px/1.1 var(--hand);opacity:.9}
+.tab:hover{transform:translateX(-2px)}
+.tab[aria-current=true]{transform:translateX(0);box-shadow:4px 4px 0 rgba(0,0,0,.25)}
+.tab[aria-current=true]::before{content:'';position:absolute;left:-10px;top:50%;width:10px;height:60%;transform:translateY(-50%);background:inherit}
+.tab .n{position:absolute;right:10px;top:8px;font:800 11px 'Archivo';opacity:.6}
+.label{position:absolute;left:84px;bottom:-34px;font:400 18px var(--hand);color:#e0c39e}
+@media(max-width:820px){
+ .binder{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:10px;height:calc(100vh - 120px)}
+ .spine{display:none}
+ .tabs{flex-direction:row;overflow-x:auto;padding:0 0 8px;order:-1}
+ .tab{transform:none;border-radius:10px 10px 0 0;flex:none;min-width:130px}
+ .tab:hover{transform:none}.tab[aria-current=true]{transform:translateY(4px)}.tab[aria-current=true]::before{display:none}
+ .page.phone .frame{width:100%;border-radius:0;box-shadow:none;height:100%}
+ #devDesk,#devPhone{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sample site binder <small>Pick a tab, have a flick through ✎</small></h1>
+  <div class="ctrl">
+    <button id="devDesk" aria-pressed="true">▭ Desktop</button>
+    <button id="devPhone" aria-pressed="false">▯ Phone</button>
+    <a id="openFull" href="sites/salon.html" target="_blank" rel="noopener">Open full screen ↗</a>
+  </div>
+</header>
+<main class="binder">
+  <div class="spine" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span></div>
+  <div class="page" id="page">
+    <iframe class="frame" id="frame" title="Sample website"></iframe>
+    <div class="loading" id="loading">Opening…</div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sample sites"></nav>
+</main>
+<script>
+{
+const SITES=[
+ {id:'salon',name:'Blush & Bloom',kind:'Hair & beauty salon',file:'sites/salon.html',col:'#552346'},
+ {id:'barber',name:'Brass & Blade',kind:'Barbershop',file:'sites/barber.html',col:'#1c1a18'},
+ {id:'boutique',name:'Tide & Thread',kind:'Fashion boutique',file:'sites/boutique.html',col:'#00a39a'},
+ {id:'jfix',name:'J FIX',kind:'Electronics & repairs',file:'sites/jfix.html',col:'#15803d'}
+];
+const $=s=>document.querySelector(s);
+const frame=$('#frame'),load=$('#loading');
+let cur=SITES[0].id;
+function draw(){$('#tabs').innerHTML=SITES.map((s,i)=>`<button class="tab" style="background:${s.col}" data-id="${s.id}" aria-current="${s.id===cur}"><span class="n">${String(i+1).padStart(2,'0')}</span>${s.name}<small>${s.kind}</small></button>`).join('')}
+function open(id,push){
+ const s=SITES.find(x=>x.id===id)||SITES[0];cur=s.id;draw();
+ load.classList.remove('hide');load.textContent='Opening '+s.name+'…';
+ frame.src=s.file;$('#openFull').href=s.file;document.title=s.name+' · Sample site binder';
+ if(push&&location.hash!=='#'+s.id)history.replaceState(null,'','#'+s.id);
+}
+frame.addEventListener('load',()=>load.classList.add('hide'));
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t)open(t.dataset.id,true)});
+$('#tabs').addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();const i=SITES.findIndex(s=>s.id===cur),d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:-1;const n=SITES[(i+d+SITES.length)%SITES.length];open(n.id,true);document.querySelector(`[data-id="${n.id}"]`).focus()});
+const setDev=p=>{$('#page').classList.toggle('phone',p);$('#devPhone').setAttribute('aria-pressed',p);$('#devDesk').setAttribute('aria-pressed',!p)};
+$('#devDesk').onclick=()=>setDev(false);$('#devPhone').onclick=()=>setDev(true);
+window.addEventListener('hashchange',()=>open(location.hash.slice(1),false));
+open(location.hash.slice(1)||SITES[0].id,false);
+}
+</script>
+</body>
+</html>

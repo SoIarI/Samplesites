@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide &amp; Thread Boutique</title>
+<meta name="claude:search" content="Sample website for a modest-fashion clothing boutique in Malé. Shoppers filter the collection by category and size, switch colours on illustrated garments, save to a wishlist and send a bag order on WhatsApp. Bold magazine look with huge type, a scrolling marquee and lagoon-teal accents.">
+<meta name="description" content="Modest-fashion boutique in Malé: breathable abayas, linen sets and kurtas, with free alterations and free Malé delivery.">
+<meta name="theme-color" content="#111111">
+<meta property="og:title" content="Tide & Thread"><meta property="og:description" content="Modest-fashion boutique in Malé: breathable abayas, linen sets and kurtas, with free alterations and free Malé delivery."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23008a82%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2736%27%20text-anchor%3D%27middle%27%20fill%3D%27%23ffffff%27%3ET%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ClothingStore", "name": "Tide & Thread", "description": "Modest-fashion boutique in Malé: breathable abayas, linen sets and kurtas, with free alterations and free Malé delivery.", "telephone": "+9600000000", "address": {"@type": "PostalAddress", "streetAddress": "Sample address", "addressLocality": "Malé", "addressCountry": "MV"}, "priceRange": "MVR", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "10:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday"], "opens": "15:00", "closes": "22:00"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, playful fashion editor
+   IDEA: a fashion magazine spread: giant cover lines, a ticker, a lookbook rail
+   PICTURE: illustrated garments on coloured "paper" cards that recolour live
+   COLOUR and TYPE: paper white dominant, ink black support, lagoon teal accent with a coral pop; Syne 800 headlines, Manrope body
+   LAYOUT: cover hero, marquee, lookbook rail, filterable shop grid, bag drawer */
+:root{color-scheme:light;--paper:#faf9f6;--ink:#111;--mute:#6a6a66;--line:#e4e2dc;--lag:#008a82;--verr:#c0392b;--coral:#ff6b57;--disp:'Syne',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'Manrope',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.02em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:600 15px 'Manrope',sans-serif;cursor:pointer;text-decoration:none;transition:all .2s}
+.btn:hover{background:var(--lag);border-color:var(--lag)}
+.btn-o{background:transparent;color:var(--ink)}.btn-o:hover{color:#fff}
+:focus-visible{outline:2px solid var(--lag);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* shared site standard: skip link, motion pause, mobile contact bar */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--ink);color:#fff;border-radius:8px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+.motion{position:fixed;left:14px;bottom:14px;z-index:30;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid currentColor;background:#fff;color:var(--ink);font:600 13px system-ui,sans-serif;cursor:pointer;opacity:.85}
+.motion:hover{opacity:1}
+html.paused *,html.paused *::before,html.paused *::after{animation-play-state:paused!important}
+.mbar{display:none}
+@media(max-width:700px){.mbar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid rgba(128,128,128,.25)}
+.mbar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;font:600 15px system-ui,sans-serif;text-decoration:none;border:1px solid var(--ink);color:var(--ink)}
+.mbar a.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+body{padding-bottom:76px}.motion{bottom:86px;width:44px;padding:0;justify-content:center}.motion span{display:none}
+nav.top .btn{padding:0 14px!important;font-size:14px!important}.logo{font-size:21px!important}}
+@media (prefers-reduced-motion:reduce){.motion{display:none}}
+</style>
+<a class="skip" id="skip" href="#main">Skip to content</a>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.logo{font:800 22px var(--disp);text-decoration:none;color:var(--ink);letter-spacing:-.02em}
+.logo span{color:var(--lag)}
+.navr{display:flex;gap:6px}
+.ib{position:relative;min-width:46px;height:46px;padding:0 12px;border:2px solid var(--ink);background:none;cursor:pointer;font:600 14px 'Manrope',sans-serif;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.ib:hover{background:var(--ink);color:#fff}
+.ct{min-width:20px;height:20px;border-radius:10px;background:var(--coral);color:var(--ink);font-weight:700;font-size:12px;display:grid;place-items:center;padding:0 5px}
+</style>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#">TIDE<span>&amp;</span>THREAD</a>
+  <div class="navr"><a class="ib" href="#shop" style="text-decoration:none">Shop</a><button class="ib" id="wishBtn" aria-label="Wishlist">♡ <span class="ct" id="wc">0</span></button><button class="ib" id="bagBtn" aria-label="Bag">Bag <span class="ct" id="bc">0</span></button></div>
+</div></nav>
+
+<style>
+.cover{border-bottom:2px solid var(--ink);position:relative;overflow:hidden}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;padding-block:clamp(28px,5vw,64px);align-items:end}
+.issue{display:flex;justify-content:space-between;font:600 13px 'Manrope';border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+.cover h1{font-size:clamp(64px,12vw,176px);line-height:.82}
+.cover h1 .o{-webkit-text-stroke:2px var(--ink);color:transparent}
+.cover h1 .t{color:var(--lag)}
+.cover p{font-size:18px;max-width:420px;margin:24px 0}
+.coverart{position:relative;aspect-ratio:3/4;background:var(--lag);border:2px solid var(--ink);overflow:hidden}
+.coverart svg{position:absolute;inset:0;width:100%;height:100%}
+.sticker{position:absolute;top:16px;right:16px;width:96px;height:96px;border-radius:50%;background:var(--coral);color:var(--ink);display:grid;place-items:center;text-align:center;font:800 15px/1.05 var(--disp);transform:rotate(12deg);animation:spin 14s linear infinite;border:2px solid var(--ink)}
+@keyframes spin{to{transform:rotate(372deg)}}
+.float{animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-10px) rotate(-1.5deg)}}
+@media(max-width:820px){.cover .wrap{grid-template-columns:1fr}.coverart{max-width:420px}}
+</style>
+<main id="main">
+<header class="cover"><div class="wrap">
+  <div>
+    <div class="issue"><span>Issue 07 · Monsoon '26</span><span>Malé · Hulhumalé · Online</span></div>
+    <h1>Mod<span class="t">est</span><br><span class="o">never</span><br>quiet.</h1>
+    <p>Breathable abayas, linen sets and everyday kurtas cut for island heat. Free alterations in-store, free delivery in Malé.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#shop">Shop the drop</a><a class="btn btn-o" href="#look">See the lookbook</a></div>
+  </div>
+  <div class="coverart" aria-hidden="true">
+    <svg viewBox="0 0 300 400"><circle cx="230" cy="90" r="70" fill="#7fd6cf"/><path d="M0 330 Q75 300 150 330 T300 330 V400 H0Z" fill="#008c84"/><g class="float"><path d="M150 70 q-22 0 -26 22 l-34 58 l16 10 l20-26 l-14 220 h76 l-14-220 l20 26 l16-10 l-34-58 q-4-22 -26-22z" fill="#fff" stroke="#111" stroke-width="3"/><path d="M134 92 q16 14 32 0" fill="none" stroke="#111" stroke-width="3"/><path d="M124 220 h52" stroke="#ff6b57" stroke-width="6"/></g></svg>
+    <div class="sticker">NEW<br>DROP<br>✦</div>
+  </div>
+</div></header>
+
+<style>
+.marq{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;border-bottom:2px solid var(--ink)}
+.marq div{display:inline-flex;gap:40px;padding:14px 0;animation:mq 26s linear infinite;font:800 22px var(--disp);letter-spacing:.02em}
+.marq span:nth-child(even){color:var(--lag)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.marq:hover div{animation-play-state:paused}
+</style>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.sec{padding:clamp(48px,7vw,96px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sh h2{font-size:clamp(40px,6vw,80px);line-height:.9}
+.sh p{max-width:380px;margin:0;color:var(--mute)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.look{flex:0 0 min(300px,78vw);scroll-snap-align:start;border:2px solid var(--ink);position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;background:none;padding:0;font:inherit;text-align:left}
+.look svg{width:100%;height:100%;display:block;transition:transform .5s}
+.look:hover svg{transform:scale(1.05)}
+.look .cap{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-top:2px solid var(--ink);padding:10px 14px;display:flex;justify-content:space-between;font-weight:600}
+.railnav{display:flex;gap:8px}
+</style>
+<section class="sec" id="look"><div class="wrap">
+  <div class="sh"><h2>Lookbook</h2><div style="display:flex;gap:16px;align-items:end;flex-wrap:wrap"><p>Three outfits, styled three ways. Tap a look to shop every piece in it.</p><div class="railnav"><button class="ib" id="prev" aria-label="Previous look">←</button><button class="ib" id="next" aria-label="Next look">→</button></div></div></div>
+  <div class="rail" id="rail"></div>
+</div></section>
+
+<style>
+.shopbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.pill{min-height:44px;padding:0 18px;border:2px solid var(--ink);background:none;font:600 14px 'Manrope';cursor:pointer;color:var(--ink)}
+.pill[aria-pressed=true]{background:var(--ink);color:#fff}
+.sizes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sizes span{font-size:13px;color:var(--mute);margin-right:4px}
+.sz{width:46px;height:44px;border:1px solid var(--line);background:#fff;font:600 13px 'Manrope';cursor:pointer;color:var(--ink)}
+.sz[aria-pressed=true]{border:2px solid var(--lag);color:var(--lag)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 20px;margin-top:20px}
+.prod{display:flex;flex-direction:column;gap:10px}
+.art{position:relative;aspect-ratio:4/5;border:2px solid var(--ink);overflow:hidden;transition:background .4s}
+.art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s}
+.prod:hover .art svg{transform:scale(1.04) rotate(-1deg)}
+.heart{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;cursor:pointer;font-size:18px;display:grid;place-items:center;transition:transform .2s}
+.heart[aria-pressed=true]{background:var(--coral);color:var(--ink);transform:scale(1.1)}
+.tagl{position:absolute;left:10px;top:10px;background:var(--ink);color:#fff;font:600 12px 'Manrope';padding:4px 10px}
+.prod h3{font:600 17px 'Manrope'}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pr b{font:800 20px var(--disp);white-space:nowrap}
+.sw{display:flex;gap:6px}
+.sw button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{outline:2px solid var(--ink)}
+.addrow{display:flex;gap:8px}
+.addrow select{flex:1;min-height:46px;border:2px solid var(--ink);background:#fff;font:600 14px 'Manrope';padding:0 10px;color:var(--ink)}
+.addrow .btn{min-height:46px;padding:0 16px;flex:1.3}
+.empty{grid-column:1/-1;border:2px dashed var(--line);padding:40px;text-align:center;color:var(--mute)}
+</style>
+<section class="sec" id="shop" style="border-top:2px solid var(--ink)"><div class="wrap">
+  <div class="sh"><h2>The collection</h2><p>Pick a colour, pick a size. Not sure of your size? Every piece can be altered free in-store.</p></div>
+  <div class="shopbar" id="cats"></div>
+  <div class="sizes" id="sizes"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" style="margin-top:20px">Fictional brand. Illustrations stand in for product photos; products and prices are samples.</p>
+</div></section>
+
+<style>
+.why{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.why div{padding:28px;border-right:2px solid var(--ink)}
+.why div:last-child{border-right:0}
+.why b{display:block;font:800 26px var(--disp);margin-bottom:6px}
+.why p{margin:0;color:var(--mute)}
+@media(max-width:700px){.why div{border-right:0;border-bottom:2px solid var(--ink)}.why div:last-child{border-bottom:0}}
+footer{padding:48px 0 28px}
+footer .big{font:800 clamp(48px,11vw,160px)/.85 var(--disp);letter-spacing:-.03em}
+footer .big span{color:var(--lag)}
+.frow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:24px;font-size:14px;color:var(--mute)}
+.frow a{color:var(--ink)}
+</style>
+<div class="why">
+  <div><b>Free alterations</b><p>Hem, sleeves or waist, done in-store within 2 days.</p></div>
+  <div><b>Free Malé delivery</b><p>Hulhumalé and Villimalé too. Boat delivery for islands.</p></div>
+  <div><b>Try at home</b><p>Order two sizes, keep one, we collect the other.</p></div>
+</div>
+</main>
+<footer><div class="wrap">
+  <div class="big">TIDE<span>&amp;</span><br>THREAD</div>
+  <div class="frow"><span>Orchid Magu, Malé (sample address) · Sat–Thu 10:00–22:00, Fri 15:00–22:00</span><a href="https://wa.me/9600000000" target="_blank" rel="noopener">WhatsApp 7xx-xxxx</a><span>© 2026 Sample website for a fictional business</span></div>
+</div></footer>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(17,17,17,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper);border-left:2px solid var(--ink);z-index:41;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:2px solid var(--ink)}
+.dh h3{font:800 28px var(--disp)}
+.dl{flex:1;overflow:auto;padding:16px 20px;display:grid;gap:12px;align-content:start}
+.li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);background:#fff;padding:8px}
+.li .th{width:64px;height:80px;position:relative;overflow:hidden}
+.li .th svg{position:absolute;inset:0;width:100%;height:100%}
+.li b{display:block;font-size:15px}.li small{color:var(--mute)}
+.rm{border:0;background:none;font-size:22px;cursor:pointer;width:44px;height:44px;color:var(--mute)}
+.df{padding:16px 20px;border-top:2px solid var(--ink);display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font:800 24px var(--disp)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:12px 20px;font-weight:600;z-index:50;transition:transform .3s,opacity .3s;border:2px solid var(--lag);opacity:0}
+.toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+<div id="dw">
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" aria-label="Bag or wishlist"><div class="dh"><h3 id="dTitle">Bag</h3><button class="ib" id="dClose" aria-label="Close">✕</button></div><div class="dl" id="dList"></div><div class="df" id="dFoot"></div></aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mvr=n=>'MVR '+n.toLocaleString('en-US');
+const SHAPES={
+ abaya:'M150 50 q-20 0 -24 20 l-46 60 l18 14 l26-28 l-22 270 h96 l-22-270 l26 28 l18-14 l-46-60 q-4-20 -24-20z',
+ kurta:'M150 60 q-18 0 -22 16 l-50 30 l12 52 l22-6 l-8 180 h92 l-8-180 l22 6 l12-52 l-50-30 q-4-16 -22-16z',
+ set:'M150 60 q-16 0 -20 14 l-44 24 l12 44 l18-4 l0 70 h68 l0-70 l18 4 l12-44 l-44-24 q-4-14 -20-14z M118 216 h64 l14 170 h-38 l-8-120 l-8 120 h-38z',
+ dress:'M150 56 q-14 0 -18 12 l-18 36 l14 8 l-38 270 h120 l-38-270 l14-8 l-18-36 q-4-12 -18-12z',
+ shirt:'M150 70 l-22 0 l-54 30 l14 50 l24-8 l0 170 h76 l0-170 l24 8 l14-50 l-54-30z',
+ shawl:'M70 90 q80 -50 160 0 l-20 230 q-60 30 -120 0z'
+};
+const garment=(type,col,big)=>`<svg viewBox="0 0 300 400" aria-hidden="true"><circle cx="${big?220:240}" cy="80" r="56" fill="#fff" opacity=".35"/><path d="${SHAPES[type]}" fill="${col}" stroke="#111" stroke-width="3" stroke-linejoin="round"/>${type==='shirt'||type==='kurta'?'<path d="M150 70 v120" stroke="#111" stroke-width="2" stroke-dasharray="2 10"/>':''}${type==='abaya'?'<path d="M128 70 q22 18 44 0" fill="none" stroke="#111" stroke-width="3"/>':''}</svg>`;
+const P=[
+ {id:1,n:'Breeze linen abaya',c:'Abayas',t:'abaya',p:1450,cols:[['#2d2d2d','#d9d4c7'],['#1f4f5a','#bfe3e0'],['#8a5a44','#f2dccd']],sz:['S','M','L','XL'],tag:'Bestseller'},
+ {id:2,n:'Open-front kimono abaya',c:'Abayas',t:'abaya',p:1650,cols:[['#e8e2d4','#ff6b57'],['#4a3b5c','#e6dcf2']],sz:['M','L','XL']},
+ {id:3,n:'Everyday cotton kurta',c:'Kurtas',t:'kurta',p:690,cols:[['#ffffff','#00a39a'],['#f4c95d','#111'],['#c9e4de','#ff6b57']],sz:['S','M','L'],tag:'New'},
+ {id:4,n:'Embroidered festive kurta',c:'Kurtas',t:'kurta',p:980,cols:[['#5b2a86','#f4c95d'],['#0f5257','#ffd6c9']],sz:['S','M','L','XL']},
+ {id:5,n:'Two-piece linen set',c:'Sets',t:'set',p:1290,cols:[['#e9dcc3','#00a39a'],['#9fb8ad','#faf9f6'],['#1d1d1d','#f4c95d']],sz:['XS','S','M','L'],tag:'New'},
+ {id:6,n:'Tiered maxi dress',c:'Dresses',t:'dress',p:1150,cols:[['#ff6b57','#ffe3dc'],['#00a39a','#d4f1ee'],['#f4c95d','#fff4d6']],sz:['S','M','L']},
+ {id:7,n:'Relaxed oxford shirt',c:'Tops',t:'shirt',p:590,cols:[['#cfe0f5','#111'],['#ffffff','#ff6b57'],['#2d2d2d','#00a39a']],sz:['XS','S','M','L','XL']},
+ {id:8,n:'Chiffon everyday shawl',c:'Shawls',t:'shawl',p:290,cols:[['#e8d5c4','#00a39a'],['#111111','#f4c95d'],['#bfe3e0','#ff6b57'],['#f5b7c5','#5b2a86']],sz:['One size'],tag:'Under 300'}
+];
+const LOOKS=[['Linen & lagoon',[5,8],'#bfe3e0'],['Friday in the city',[1,8],'#f4c95d'],['Office, then sunset',[7,6],'#ffd6c9'],['Eid rehearsal',[4,8],'#e6dcf2']];
+$('#mq').innerHTML=Array(2).fill(['Free alterations','New monsoon drop','Free Malé delivery','Breathable linens','Try two sizes at home','Modest, never quiet']).flat().map(t=>`<span>${t} ✦</span>`).join('');
+$('#rail').innerHTML=LOOKS.map(([n,ids,bg],i)=>{const a=P.find(p=>p.id===ids[0]),b=P.find(p=>p.id===ids[1]);return `<button class="look" data-look="${i}" style="background:${bg}"><svg viewBox="0 0 300 400" aria-hidden="true"><g transform="translate(-40 10) scale(.85)"><path d="${SHAPES[a.t]}" fill="${a.cols[0][0]}" stroke="#111" stroke-width="3"/></g><g transform="translate(120 120) scale(.55) rotate(8 150 200)"><path d="${SHAPES[b.t]}" fill="${b.cols[0][0]}" stroke="#111" stroke-width="4"/></g></svg><span class="cap"><span>${n}</span><span>${mvr(a.p+b.p)}</span></span></button>`}).join('');
+const rail=$('#rail');
+$('#prev').onclick=()=>rail.scrollBy({left:-rail.clientWidth*.8,behavior:'smooth'});
+$('#next').onclick=()=>rail.scrollBy({left:rail.clientWidth*.8,behavior:'smooth'});
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});
+
+const CATS=['All',...new Set(P.map(p=>p.c))],SIZES=['XS','S','M','L','XL'];
+let cat='All',size=null,only=null;const col={},wish=new Set(),bag=[];
+P.forEach(p=>col[p.id]=0);
+function drawFilters(){
+ $('#cats').innerHTML=CATS.map(c=>`<button class="pill" data-c="${c}" aria-pressed="${cat===c&&!only}">${c}</button>`).join('')+(only?`<button class="pill" data-c="All" aria-pressed="true">Look items ✕</button>`:'');
+ $('#sizes').innerHTML='<span>In stock in size:</span>'+SIZES.map(s=>`<button class="sz" data-s="${s}" aria-pressed="${size===s}">${s}</button>`).join('');
+}
+function card(p){const [c,bg]=p.cols[col[p.id]];return `<article class="prod"><div class="art" style="background:${bg}">${garment(p.t,c)}${p.tag?`<span class="tagl">${p.tag}</span>`:''}<button class="heart" data-w="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="Save ${esc(p.n)}">${wish.has(p.id)?'♥':'♡'}</button></div><div class="pr"><h3>${esc(p.n)}</h3><b>${mvr(p.p)}</b></div><div class="sw">${p.cols.map(([cc],i)=>`<button data-col="${p.id}:${i}" style="background:${cc}" aria-pressed="${col[p.id]===i}" aria-label="Colour ${i+1}"></button>`).join('')}</div><div class="addrow"><select aria-label="Size for ${esc(p.n)}" id="s${p.id}">${p.sz.map(s=>`<option${s===size?' selected':''}>${s}</option>`).join('')}</select><button class="btn" data-add="${p.id}">Add to bag</button></div></article>`}
+function drawGrid(){
+ let list=P.filter(p=>(only?only.includes(p.id):cat==='All'||p.c===cat)&&(!size||p.sz.includes(size)||p.sz[0]==='One size'));
+ $('#grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty">Nothing in ${esc(size)} here right now. Message us and we'll check the back room.</div>`;
+}
+const toastEl=$('#toast');let tt;const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),1600)};
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;only=null;drawFilters();drawGrid()}
+ const s=e.target.closest('[data-s]');if(s){size=size===s.dataset.s?null:s.dataset.s;drawFilters();drawGrid()}
+ const lk=e.target.closest('[data-look]');if(lk){only=LOOKS[+lk.dataset.look][1];drawFilters();drawGrid();$('#shop').scrollIntoView({behavior:'smooth'})}
+ const cl=e.target.closest('[data-col]');if(cl){const[id,i]=cl.dataset.col.split(':').map(Number);col[id]=i;drawGrid()}
+ const w=e.target.closest('[data-w]');if(w){const id=+w.dataset.w;wish.has(id)?wish.delete(id):wish.add(id);$('#wc').textContent=wish.size;drawGrid();toast(wish.has(id)?'Saved to wishlist':'Removed')}
+ const a=e.target.closest('[data-add]');if(a){const id=+a.dataset.add,p=P.find(x=>x.id===id);bag.push({id,size:$('#s'+id).value,ci:col[id]});$('#bc').textContent=bag.length;toast(`${p.n} added`);if(dmode==='bag'&&$('#dw').classList.contains('open'))drawDrawer()}
+});
+let dmode='bag';
+function drawDrawer(){
+ $('#dTitle').textContent=dmode==='bag'?'Bag':'Wishlist';
+ if(dmode==='wish'){const ids=[...wish];$('#dList').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="li"><div class="th" style="background:${p.cols[col[id]][1]}">${garment(p.t,p.cols[col[id]][0])}</div><div><b>${esc(p.n)}</b><small>${mvr(p.p)}</small></div><button class="rm" data-unw="${id}" aria-label="Remove">✕</button></div>`}).join(''):'<p class="note">Nothing saved yet. Tap ♡ on anything you like.</p>';$('#dFoot').innerHTML='';return}
+ $('#dList').innerHTML=bag.length?bag.map((b,i)=>{const p=P.find(x=>x.id===b.id),[c,bg]=p.cols[b.ci];return `<div class="li"><div class="th" style="background:${bg}">${garment(p.t,c)}</div><div><b>${esc(p.n)}</b><small>Size ${esc(b.size)} · ${mvr(p.p)}</small></div><button class="rm" data-rm="${i}" aria-label="Remove">✕</button></div>`}).join(''):'<p class="note">Your bag is empty.</p>';
+ const tot=bag.reduce((a,b)=>a+P.find(x=>x.id===b.id).p,0);
+ const msg='Hi Tide & Thread, I\'d like to order:\n'+bag.map(b=>{const p=P.find(x=>x.id===b.id);return `- ${p.n}, size ${b.size}, colour ${b.ci+1}`}).join('\n')+`\nTotal: ${mvr(tot)}`;
+ $('#dFoot').innerHTML=bag.length?`<div class="tot"><span>Total</span><span>${mvr(tot)}</span></div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/9600000000?text=${encodeURIComponent(msg)}">Order on WhatsApp</a><span class="note">Free delivery in Malé. Pay cash or transfer on delivery. Sample site.</span>`:'';
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#bagBtn')){dmode='bag';drawDrawer();$('#dw').classList.add('open')}
+ if(e.target.closest('#wishBtn')){dmode='wish';drawDrawer();$('#dw').classList.add('open')}
+ if(e.target.closest('#dClose')||e.target.id==='scrim')$('#dw').classList.remove('open');
+ const r=e.target.closest('[data-rm]');if(r){bag.splice(+r.dataset.rm,1);$('#bc').textContent=bag.length;drawDrawer()}
+ const u=e.target.closest('[data-unw]');if(u){wish.delete(+u.dataset.unw);$('#wc').textContent=wish.size;drawDrawer();drawGrid()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dw').classList.remove('open')});
+drawFilters();drawGrid();
+}
+</script>
+<button class="motion" id="motionBtn" aria-pressed="false" title="Pause or play the page's moving decorations">❚❚ Pause motion</button>
+<nav class="mbar" aria-label="Quick contact"><a href="tel:+9600000000">Call 7xx-xxxx</a><a class="p" href="https://wa.me/9600000000" target="_blank" rel="noopener">WhatsApp us</a></nav>
+<script>{const b=document.getElementById('motionBtn');let p=false;try{p=localStorage.getItem('motion-paused')==='1'}catch(e){}
+const set=v=>{p=v;document.documentElement.classList.toggle('paused',p);b.setAttribute('aria-pressed',p);b.innerHTML=p?'▶<span> Play motion</span>':'❚❚<span> Pause motion</span>';b.setAttribute('aria-label',p?'Play motion':'Pause motion');window.motionPaused=p;try{localStorage.setItem('motion-paused',p?'1':'0')}catch(e){}};
+set(p);b.addEventListener('click',()=>set(!p));
+document.querySelectorAll('input[type=tel]').forEach(i=>{i.setAttribute('autocomplete','tel-national');i.setAttribute('maxlength','9')});}</script>
+<script>{/* demo-only: back-to-binder bar, shown when the site is opened on its own */
+if(window.self===window.top){const id=location.pathname.split('/').pop().replace('.html','');
+const st=document.createElement('style');st.textContent='.binderbar{position:relative;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px max(4vw,14px);background:#2b2118;color:#f3e6d4;font:500 14px/1.3 system-ui,sans-serif}.binderbar a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;background:#f3e6d4;color:#2b2118;font-weight:700;text-decoration:none}.binderbar a:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}.binderbar span{opacity:.8}@media(max-width:520px){.binderbar span{display:none}}';
+document.head.append(st);const b=document.createElement('div');b.className='binderbar';b.innerHTML='<a href="../index.html#'+id+'">← Back to binder</a><span>Sample website · demo bar, not part of the design</span>';document.body.prepend(b)}}</script>
+</body>
+</html>
