@@ -1,0 +1,17 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noai, noimageai, noarchive"
+        },
+        {
+          "key": "tdm-reservation",
+          "value": "1"
+        }
+      ]
+    }
+  ]
+}

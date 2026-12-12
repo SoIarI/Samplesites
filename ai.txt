@@ -1,0 +1,10 @@
+# Sample website designs (c) 2026. All rights reserved.
+# Not licensed for AI training, scraping or dataset building.
+User-Agent: *
+Disallow: /
+Disallow: *.html
+Disallow: *.jpg
+Disallow: *.png
+Disallow: *.svg
+Disallow: *.css
+Disallow: *.js
